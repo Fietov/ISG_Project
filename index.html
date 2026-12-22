@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISG — International Smoking Gang</title>
+  <meta name="description" content="ISG — International Smoking Gang. Drop 001: the case. Coming soon." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- UnifrakturMaguntia stands in for Cloister Black (not on Google Fonts).
+       To use your real font: put the .woff2 in assets/fonts and add an @font-face in styles.css -->
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Silkscreen&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Three.js loaded as ES modules from a CDN, no build step needed -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="nav__logo">ISG</a>
+    <nav class="nav__links">
+      <a href="#case">The Case</a>
+      <a href="#crew">Crew</a>
+      <a href="#drop" class="nav__cta">Get the drop</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="tag">Drop 001 // coming soon</p>
+      <h1 class="hero__mark">ISG</h1>
+      <p class="hero__name">International Smoking Gang</p>
+      <p class="hero__line">One case. Your smokes and your lighter, carried like they matter.</p>
+      <a href="#drop" class="btn">Join the list</a>
+      <div class="hero__scroll" aria-hidden="true">▼</div>
+    </section>
+
+    <!-- 3D CASE -->
+    <section id="case" class="case">
+      <div class="case__viewer">
+        <canvas id="case-canvas" aria-label="3D model of the ISG case. Drag to rotate."></canvas>
+        <p class="case__hint">drag to rotate</p>
+        <p class="case__status" id="viewer-status"></p>
+      </div>
+      <div class="case__copy">
+        <p class="tag">The case</p>
+        <h2>Built to be carried.</h2>
+        <p>Designed from scratch by the gang. Cigarettes and lighter in one piece, with the blackletter mark on the face.</p>
+        <ul class="case__list">
+          <li><span>01</span> Holds your pack's worth</li>
+          <li><span>02</span> Lighter slot</li>
+          <li><span>03</span> ISG mark on the face</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CREW -->
+    <section id="crew" class="crew">
+      <p class="tag">The crew</p>
+      <h2>Meet the gang.</h2>
+      <div class="crew__grid">
+        <article class="card">
+          <div class="card__img">
+            <!-- Drop a frame from your videos at assets/suko.png -->
+            <img src="assets/suko.png" alt="Suko" onerror="this.remove()" />
+            <span class="card__placeholder">SUKO</span>
+          </div>
+          <h3>Suko</h3>
+          <p>Black leather, a little gothic. Never without the case.</p>
+        </article>
+        <article class="card">
+          <div class="card__img">
+            <img src="assets/roy.png" alt="Roy" onerror="this.remove()" />
+            <span class="card__placeholder">ROY</span>
+          </div>
+          <h3>Roy</h3>
+          <p>Spiky hair, tribal track jacket. Suko's right hand.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EMAIL SIGNUP -->
+    <section id="drop" class="drop">
+      <p class="tag">Drop 001</p>
+      <h2>Be first when it drops.</h2>
+      <p>One email when the case is live. No spam.</p>
+
+      <!-- This form talks to YOUR FastAPI backend: POST /api/subscribe -->
+      <form id="signup" class="signup" novalidate>
+        <label for="email" class="sr-only">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required />
+        <button type="submit" class="btn">Sign up</button>
+      </form>
+      <p id="signup-msg" class="signup__msg" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__mark">ISG</span>
+    <span>© 2026 International Smoking Gang</span>
+    <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+
+  <script type="module" src="viewer.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
